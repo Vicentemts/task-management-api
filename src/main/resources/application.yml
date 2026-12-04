@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: task-management-api
+  datasource:
+    # H2 in-memory by default: nothing extra to install for a local run.
+    url: jdbc:h2:mem:tasksdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # In production set JWT_SECRET (at least 32 characters).
+    secret: ${JWT_SECRET:dev-only-secret-change-this-in-production-1234567890}
+    expiration-minutes: 60
